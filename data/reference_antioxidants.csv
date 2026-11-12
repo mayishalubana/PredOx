@@ -1,0 +1,8 @@
+name,smiles
+Ascorbic acid (vitamin C),C(C(C1C(=C(C(=O)O1)O)O)O)O
+alpha-Tocopherol (vitamin E),Cc1c(C)c2c(c(C)c1O)CCC(C)(CCCC(C)CCCC(C)CCCC(C)C)O2
+beta-Carotene,CC1=C(C(CCC1)(C)C)C=CC(=CC=CC(=CC=CC=C(C)C=CC=C(C)C=CC2=C(C(CCC2)(C)C)C)C)C
+Lycopene,CC(=CCCC(=CC=CC(=CC=CC(=CC=CC=C(C)C=CC=C(C)C=CC=C(C)CCC=C(C)C)C)C)C)C
+Glutathione (reduced),C(CC(=O)NC(CS)C(=O)NCC(=O)O)C(C(=O)O)N
+Trolox,Cc1c(C)c2OC(C)(CCc2c(C)c1O)C(=O)O
+Butylated hydroxytoluene (BHT),CC1=CC(=C(C(=C1)C(C)(C)C)O)C(C)(C)C

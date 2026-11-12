@@ -1,0 +1,90 @@
+
+=== GCN: testing 1 option combinations on 10 molecules
+  best mean abs error 0.0014, largest 0.0017
+    MAE 0.0014  max 0.0017  {'act': 'relu', 'norm': 'layer', 'order': 'norm_act', 'residual': True, 'pool': 'mean', 'ew_act': 'softplus'}
+  molecule            reference   model
+    gallic acid                   0.809    0.808
+    ethyl gallate                 0.704    0.702
+    hexyl gallate                 0.681    0.679
+    dodecyl gallate               0.669    0.668
+    resveratrol                   0.738    0.737
+    luteolin                      0.845    0.844
+    catechol                      0.652    0.651
+    ferulic acid                  0.699    0.697
+    sinapinic acid                0.712    0.710
+    3,4,5-trimethoxycinnamic acid  0.620    0.619
+
+=== GAT: testing 1 option combinations on 10 molecules
+  best mean abs error 0.0017, largest 0.0060
+    MAE 0.0017  max 0.0060  {'act': 'relu', 'norm': 'layer', 'order': 'norm_act', 'residual': True, 'pool': 'mean', 'global_act': 'relu'}
+  molecule            reference   model
+    gallic acid                   0.786    0.786
+    ethyl gallate                 0.766    0.767
+    hexyl gallate                 0.894    0.895
+    dodecyl gallate               0.913    0.912
+    resveratrol                   0.712    0.710
+    luteolin                      0.633    0.627
+    catechol                      0.598    0.597
+    ferulic acid                  0.367    0.367
+    sinapinic acid                0.510    0.512
+    3,4,5-trimethoxycinnamic acid  0.403    0.406
+
+=== GCL: testing 1 option combinations on 10 molecules
+  best mean abs error 0.0017, largest 0.0051
+    MAE 0.0017  max 0.0051  {'act': 'relu', 'norm': 'layer', 'order': 'norm_act', 'residual': True, 'pool': 'mean', 'global_act': 'relu', 'last_act': False}
+  molecule            reference   model
+    gallic acid                   0.719    0.717
+    ethyl gallate                 0.793    0.792
+    hexyl gallate                 0.859    0.859
+    dodecyl gallate               0.820    0.822
+    resveratrol                   0.607    0.603
+    luteolin                      0.759    0.754
+    catechol                      0.713    0.712
+    ferulic acid                  0.577    0.577
+    sinapinic acid                0.722    0.722
+    3,4,5-trimethoxycinnamic acid  0.673    0.674
+
+=== AdaptGNN: testing 1 option combinations on 10 molecules
+  best mean abs error 0.0018, largest 0.0056
+    MAE 0.0018  max 0.0056  {'act': 'relu', 'norm': 'layer', 'order': 'norm_act', 'residual': True, 'pool': 'mean', 'global_act': 'relu', 'last_act': False, 'adapter': 'graph', 'adapter_form': 'mul'}
+  molecule            reference   model
+    gallic acid                   0.646    0.646
+    ethyl gallate                 0.842    0.842
+    hexyl gallate                 0.917    0.918
+    dodecyl gallate               0.919    0.920
+    resveratrol                   0.702    0.702
+    luteolin                      0.683    0.677
+    catechol                      0.622    0.623
+    ferulic acid                  0.703    0.706
+    sinapinic acid                0.804    0.806
+    3,4,5-trimethoxycinnamic acid  0.722    0.725
+
+=== TGCN: testing 4 option combinations on 10 molecules
+  best mean abs error 0.0008, largest 0.0022
+    MAE 0.0008  max 0.0022  {'heads': 8}
+    MAE 0.0503  max 0.0955  {'heads': 6}
+    MAE 0.0726  max 0.2110  {'heads': 4}
+    MAE 0.0906  max 0.3242  {'heads': 5}
+  molecule            reference   model
+    gallic acid                   0.352    0.354
+    ethyl gallate                 0.841    0.840
+    hexyl gallate                 0.913    0.913
+    dodecyl gallate               0.918    0.918
+    resveratrol                   0.879    0.879
+    luteolin                      0.546    0.546
+    catechol                      0.637    0.639
+    ferulic acid                  0.161    0.161
+    sinapinic acid                0.392    0.391
+    3,4,5-trimethoxycinnamic acid  0.481    0.480
+
+wrote C:\Users\DELL\Downloads\antioxidant_gnn_app\antioxidant_gnn_app\models\options.json
+
+Summary
+  model       mean err   max err  result
+  GCN           0.0014    0.0017  MATCH
+  GAT           0.0017    0.0060  NO MATCH
+  GCL           0.0017    0.0051  MATCH
+  AdaptGNN      0.0018    0.0056  MATCH
+  TGCN          0.0008    0.0022  MATCH
+
+NO MATCH means no tested combination reproduces the manuscript values. Likely causes: the scaler (wrong training set), a different atom/bond feature encoding, or a different forward pass. Send this output and the model's forward() code.

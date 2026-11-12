@@ -1,0 +1,33 @@
+{
+  "GCN": {
+    "act": "relu",
+    "norm": "layer",
+    "order": "norm_act",
+    "residual": true,
+    "pool": "mean",
+    "ew_act": "softplus"
+  },
+  "GCL": {
+    "act": "relu",
+    "norm": "layer",
+    "order": "norm_act",
+    "residual": true,
+    "pool": "mean",
+    "global_act": "relu",
+    "last_act": false
+  },
+  "AdaptGNN": {
+    "act": "relu",
+    "norm": "layer",
+    "order": "norm_act",
+    "residual": true,
+    "pool": "mean",
+    "global_act": "relu",
+    "last_act": false,
+    "adapter": "graph",
+    "adapter_form": "mul"
+  },
+  "TGCN": {
+    "heads": 8
+  }
+}

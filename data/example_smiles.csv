@@ -1,0 +1,13 @@
+ID,SMILES
+gallic_acid,O=C(O)c1cc(O)c(O)c(O)c1
+ethyl_gallate,CCOC(=O)c1cc(O)c(O)c(O)c1
+hexyl_gallate,CCCCCCOC(=O)c1cc(O)c(O)c(O)c1
+resveratrol,Oc1ccc(C=Cc2cc(O)cc(O)c2)cc1
+luteolin,O=c1cc(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12
+catechol,Oc1ccccc1O
+chlorogenic_acid,O=C(C=Cc1ccc(O)c(O)c1)OC1CC(O)(C(=O)O)CC(O)C1O
+ferulic_acid,COc1cc(C=CC(=O)O)ccc1O
+sinapinic_acid,COc1cc(C=CC(=O)O)cc(OC)c1O
+sodium_acetate_salt_example,CC(=O)[O-].[Na+]
+cyclohexane,C1CCCCC1
+invalid_example,not_a_smiles
