@@ -37,53 +37,6 @@ An example file is in `data/example_smiles.csv`.
 3. **Predict.** Each model gives a probability. A value of 0.5 or more means antioxidant (class 1).
 4. **Combine.** The votes, mean probability and consensus are calculated from the models you selected.
 
-## What the consensus means
-
-| Call | Meaning |
-|---|---|
-| Antioxidant | Most of the selected models predicted antioxidant |
-| Non-antioxidant | Most of the selected models predicted non-antioxidant |
-| Tie (uncertain) | The votes are equal (possible with four models) |
-| Low confidence (no antioxidant group) | Antioxidant call, but the compound has no typical antioxidant group |
-| Outside domain (unreliable) | The compound is much smaller or larger than the training compounds |
-| Invalid input | The SMILES could not be processed |
-
-A note in the `Domain_note` column is also added if the compound is not similar to any training compound
-or has no typical antioxidant group (phenolic hydroxyl, thiol, aromatic amine, S, Se or Te atom, enol,
-hydroxylamine or hydrazine, or a long conjugated polyene).
-
-## Scope and limitations
-
-**Scope.** The server is intended for screening and prioritising small organic compounds for experimental
-testing of antioxidant activity. It predicts the training label (IC50 < 50 µM) for compounds with 11–54
-heavy atoms and a molecular weight of 161.6–772.7, which is the range of the training set.
-
-**Limitations.**
-
-* Generalisation to new scaffolds is moderate (hold-out AUC 0.655–0.672). Use the output to choose
-  compounds to test, not to replace testing.
-* The models work best for phenolic compounds. Terpenoids, iridoids and sterols were mostly missed.
-* Some well-known antioxidants (for example Trolox, BHT and glutathione) are labelled inactive in the
-  training data, and carotenoids are not covered, so they can be predicted as non-antioxidants.
-* The server does not show which atoms drive a prediction. That analysis is in the manuscript.
-
-## Run it on your own computer
-
-Python 3.11 is recommended.
-
-```bash
-python -m venv .venv
-source .venv/bin/activate            # on Windows: .venv\Scripts\activate
-pip install torch --index-url https://download.pytorch.org/whl/cpu
-pip install -r requirements.txt
-streamlit run Home.py
-```
-
-If `torch_geometric` fails to install, see
-https://pytorch-geometric.readthedocs.io/en/latest/install/installation.html
-
-To check the installation, run `python tests/smoke_test.py --real`.
-
 ## What is in this repository
 
 ```
