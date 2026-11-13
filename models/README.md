@@ -1,64 +1,33 @@
-# Trained model weights go here
+# Trained models
 
-The app looks for one file per model, with exactly these names:
+The web server looks for one weight file per model in this folder, with exactly these names:
 
 ```
-models/GCN.pt
-models/GAT.pt
-models/GCL.pt
-models/AdaptGNN.pt
-models/TGCN.pt
-models/scaler.json      (only if the scaler is not stored inside each .pt file)
+models/GCN.pth
+models/GAT.pth
+models/GCL.pth
+models/AdaptGNN.pth
+models/TGCN.pth
 ```
 
-At least **three** of the five must be present. The app uses whichever are found.
-These files are your own trained models; they are not included in this project.
+`.pt` files are also accepted. At least **three** of the five must be present, and the server uses whichever
+are found. GCN, TGCN and AdaptGNN are the default models; GAT and GCL are optional.
+
+Other files used by the server:
+
+* `scaler.json`: mean and standard deviation of the 20 atom features and 7 molecular descriptors of the
+  training set, used to scale every input (manuscript Section 2.3).
+* `options.json`: network settings that are not stored in the weights (activation, normalisation, pooling,
+  number of TGCN attention heads).
+* `domain.json`: applicability-domain limits and the training SMILES, used to flag compounds that are
+  unlike the training set.
 
 ## Checkpoint format
 
-Save from your training code as a plain dictionary (tensors, numbers, lists only):
+Each weight file is a plain PyTorch state dictionary (tensors only). The layer sizes are read from the
+weights, so no separate configuration is needed. If a file does not fit the network in `core/models.py`,
+the app shows a clear error ("Could not load GAT: ...") instead of giving wrong results.
 
-```python
-import torch
-
-torch.save(
-    {
-        "state_dict": model.state_dict(),
-        "config": {"hidden": 128, "layers": 3, "heads": 4, "dropout": 0.2},
-        "scaler": {                       # training-set statistics (lists of floats)
-            "atom_mean": atom_mean.tolist(),   # 20 values
-            "atom_std":  atom_std.tolist(),    # 20 values
-            "mol_mean":  mol_mean.tolist(),    # 7 values
-            "mol_std":   mol_std.tolist(),     # 7 values
-        },
-    },
-    "models/GCN.pt",
-)
-```
-
-* `config` must match the network you trained, because weights only load into a
-  network of the same shape. If you leave it out, the defaults in
-  `core/models.py` (`hidden=128, layers=3, heads=4, dropout=0.2`) are used.
-* `scaler` holds the mean and standard deviation of the 20 atom features and the
-  7 molecular descriptors computed on the **training set** (manuscript Section 2.3,
-  z-score normalisation). Without it every input would be scaled differently from
-  training and the probabilities would be wrong. Instead of storing it in each
-  file you can write the same four lists once to `models/scaler.json`.
-* The feature order is defined in `core/features.py`
-  (`ATOM_FEATURE_NAMES`, `MOL_FEATURE_NAMES`). It must be the order used in training.
-
-## If your training architectures differ
-
-`core/models.py` contains reference implementations that follow the architectures
-described in the manuscript (GCN, GAT, GCL, AdaptGNN, TGCN) around a shared
-mean+max readout and an MLP head that receives the 7 molecular descriptors.
-The manuscript does not give layer counts, widths or readout details, so your
-trained networks may be laid out differently. Loading uses `strict=True`, so a
-mismatch produces a clear error in the app ("Could not load GAT: ...") rather than
-silent wrong results. In that case copy your own model classes into
-`core/models.py` and make `build_model(name, config)` return them.
-
-Not implemented: AdaptGNN's test-time adaptation step (updating the last
-message-passing and normalisation layers on unlabeled test graphs). The app runs
-plain inference with the trained weights. If your reported AdaptGNN numbers
-used test-time adaptation, add that step in `core/predict.py`.
+The AdaptGNN file also contains the heads used for its self-supervised training; the server ignores them.
+The test-time adaptation step of the original AdaptGNN method is **not** applied: the app runs plain
+inference with the trained weights.
