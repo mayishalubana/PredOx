@@ -1,10 +1,9 @@
-"""Home page: overview figure (study workflow + prediction tool), how it works, performance.
+"""Home page: overview figure (study workflow + prediction tool), how it works.
 
 Run with:  streamlit run Home.py
 """
 from pathlib import Path
 
-import pandas as pd
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parent
@@ -56,40 +55,10 @@ st.markdown(
 """
 )
 
-# --------------------------------------------------------------------------- #
-# Reported performance
-# --------------------------------------------------------------------------- #
-st.header("Reported model performance")
-perf = pd.DataFrame(
-    {
-        "Model": ["GCN", "GAT", "GCL", "AdaptGNN", "TGCN"],
-        "Cross-validation AUC": [0.750, 0.811, 0.785, 0.812, 0.829],
-        "Hold-out AUC": [None, 0.665, 0.660, 0.672, 0.655],
-        "Sensitivity on 45 plant compounds (%)": [55.6, 40.0, 46.7, 48.9, 33.3],
-        "Main model (default)": ["✓", "", "", "✓", "✓"],
-    }
-)
-st.dataframe(
-    perf,
-    hide_index=True,
-    width="stretch",
-    column_config={
-        "Cross-validation AUC": st.column_config.NumberColumn(format="%.3f"),
-        "Hold-out AUC": st.column_config.NumberColumn(format="%.3f"),
-        "Sensitivity on 45 plant compounds (%)": st.column_config.NumberColumn(format="%.1f"),
-    },
-)
-st.caption(
-    "Values from the manuscript. Empty cell: the hold-out AUC of GCN is not stated in the "
-    "Results text. The 45 plant compounds are all known antioxidants, so only sensitivity "
-    "can be computed."
-)
-
 st.warning(
-    "**Interpret predictions with care.** Hold-out performance (AUC 0.655–0.672) is clearly "
-    "lower than cross-validation performance, and the models favour phenolic radical-scavenging "
-    "motifs: terpenoids, iridoids and sterols were mostly missed. Use the output to prioritise "
-    "compounds for experimental testing, not as a replacement for it."
+    "**Interpret predictions with care.** The models favour phenolic radical-scavenging motifs; "
+    "terpenoids, iridoids and sterols were mostly missed. Use the output to prioritise compounds "
+    "for experimental testing, not as a replacement for it."
 )
 st.info(
     "**What \"active\" means.** Active means IC50 < 50 µM in the training assays, so the models "
