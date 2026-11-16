@@ -185,7 +185,8 @@ if df is not None:
     ok = df["Status"] == "OK"
     n_pos = int((df["Consensus"] == "Antioxidant").sum())
     m1, m2, m3, m4 = st.columns(4)
-    n_dom = int((df["Domain_note"] != "").sum()) if "Domain_note" in df else 0
+    n_dom = (int(((df["Domain_note"] != "") & ~df["Domain_note"].str.startswith("reference antioxidant")).sum())
+             if "Domain_note" in df else 0)
     m1.metric("Molecules submitted", len(df))
     m2.metric("Valid", int(ok.sum()))
     m3.metric("Invalid", int((~ok).sum()))
@@ -262,7 +263,6 @@ if df is not None:
             "- **Probability** is each model's sigmoid output for class 1 (IC50 < 50 µM).\n"
             "- **Votes** counts the models with probability ≥ 0.5; **consensus** is the "
             "majority.\n"
-            "- Hold-out AUCs in the study were modest (0.655–0.672), and the models favour "
-            "phenolic radical-scavenging motifs; terpenoids, iridoids and sterols were mostly "
-            "missed. Treat results as a screening aid to prioritise experiments."
+            "- The models favour phenolic radical-scavenging motifs; terpenoids, iridoids and "
+            "sterols were mostly missed. Treat results as a screening aid to prioritise experiments."
         )
