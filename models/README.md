@@ -11,7 +11,7 @@ models/TGCN.pth
 ```
 
 `.pt` files are also accepted. At least **three** of the five must be present, and the server uses whichever
-are found. GCN, TGCN and AdaptGNN are the default models; GAT and GCL are optional.
+are found. AdaptGNN, GAT and TGCN are the default models; GCN and GCL are optional.
 
 Other files used by the server:
 
