@@ -18,7 +18,7 @@ st.title("Antioxidant activity prediction with graph neural networks")
 st.markdown(
     "Enter SMILES, or upload a batch file, and get antioxidant predictions from an "
     "ensemble of graph neural networks. "
-    "Predictions come by default from the three main models (**GCN, TGCN and AdaptGNN**); "
+    "Predictions come by default from the three main models (**AdaptGNN, GAT and TGCN**); "
     "**GAT** and **GCL** can be added optionally. You get each model's probability, the mean "
     "probability and a consensus call."
 )
@@ -33,7 +33,7 @@ st.header("How the prediction tool works")
 st.image(
     str(ROOT / "assets" / "workflow_overview.png"),
     caption="Typed or uploaded SMILES are standardised, converted to graph features and scored by "
-            "the selected models (GCN, TGCN and AdaptGNN by default; GAT and GCL optional).",
+            "the selected models (AdaptGNN, GAT and TGCN by default; GCN and GCL optional).",
     width="stretch",
 )
 
@@ -48,7 +48,7 @@ st.markdown(
 2. **Standardise:** the same cleaning as in training: largest fragment kept, charges neutralised.
    Invalid SMILES are reported, not silently dropped.
 3. **Featurise:** 20 atom + 3 bond + 7 molecular features, scaled with the training-set statistics.
-4. **Predict:** the main models (**GCN, TGCN, AdaptGNN**, selected by default; GAT and GCL optional, at least three in total) each return the probability of
+4. **Predict:** the main models (**AdaptGNN, GAT, TGCN**, selected by default; GCN and GCL optional, at least three in total) each return the probability of
    class 1 (antioxidant); a probability of **0.5 or more** counts as class 1, as in the study.
 5. **Output:** per-model probability and class, number of class-1 votes, mean probability and a
    consensus (majority of the models run). Results can be downloaded as CSV.
