@@ -19,7 +19,7 @@ st.markdown(
     "Enter SMILES, or upload a batch file, and get antioxidant predictions from an "
     "ensemble of graph neural networks. "
     "Predictions come by default from the three main models (**AdaptGNN, GAT and TGCN**); "
-    "**GAT** and **GCL** can be added optionally. You get each model's probability, the mean "
+    "**GCN** and **GCL** can be added optionally. You get each model's probability, the mean "
     "probability and a consensus call."
 )
 st.page_link("pages/1_Predict.py", label="Open the prediction tool", icon="➡️")
