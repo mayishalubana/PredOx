@@ -1,6 +1,7 @@
 """Loading the trained models and running ensemble predictions."""
 from __future__ import annotations
 
+import csv
 import json
 from dataclasses import dataclass
 from pathlib import Path
@@ -10,7 +11,7 @@ import numpy as np
 import pandas as pd
 import torch
 from rdkit import DataStructs
-from rdkit.Chem import Descriptors, MolFromSmarts, MolFromSmiles, rdFingerprintGenerator
+from rdkit.Chem import Descriptors, MolFromSmarts, MolFromSmiles, MolToSmiles, rdFingerprintGenerator
 from torch_geometric.data import Data
 from torch_geometric.loader import DataLoader
 
@@ -19,9 +20,9 @@ from .models import MODEL_NAMES, build_model, reference_state_dict
 
 MODELS_DIR = Path(__file__).resolve().parent.parent / "models"
 THRESHOLD = 0.5          # class 1 (antioxidant) if probability >= 0.5, as in the manuscript
-# Main models (default selection on the Predict page): GCN, TGCN and AdaptGNN. GAT and GCL are
+# Main models (default selection on the Predict page): AdaptGNN, GAT and TGCN. GCN and GCL are
 # optional extras the user can add; at least MIN_MODELS models must always be run.
-BEST_MODELS = ["GCN", "TGCN", "AdaptGNN"]
+BEST_MODELS = ["AdaptGNN", "GAT", "TGCN"]
 MIN_MODELS = 3
 
 
@@ -170,6 +171,22 @@ def _motif_note(mol) -> str:
             "low confidence")
 
 
+REFERENCE_FILE = Path(__file__).resolve().parent.parent / "data" / "reference_antioxidants.csv"
+_REFERENCES: dict = {}
+
+
+def load_references(path: Path = REFERENCE_FILE) -> dict:
+    """Established antioxidants (data/reference_antioxidants.csv: columns name, smiles), keyed by
+    standardised, stereo-free canonical SMILES. Add your own rows to extend the list."""
+    if not _REFERENCES and Path(path).exists():
+        with open(path, newline="", encoding="utf-8") as fh:
+            for row in csv.DictReader(fh):
+                mol, _, err = standardize(row.get("smiles", ""))
+                if err is None:
+                    _REFERENCES[MolToSmiles(mol, isomericSmiles=False)] = row.get("name", "reference")
+    return _REFERENCES
+
+
 def _consensus(votes: int, n: int) -> str:
     if votes * 2 > n:
         return "Antioxidant"
@@ -258,5 +275,13 @@ def predict(
                 if df.loc[k, "Consensus"] == "Antioxidant":
                     df.loc[k, "Consensus"] = "Low confidence (no antioxidant group)"
             notes[k] = "; ".join(parts)
+    refs = load_references() if use_domain else {}
+    for k, mol in zip(valid_idx, mols):
+        name = refs.get(MolToSmiles(mol, isomericSmiles=False))
+        if name:
+            df.loc[k, "Consensus"] = "Known antioxidant (literature)"
+            notes[k] = (f"reference antioxidant: {name}. Established in the literature; the model "
+                        "columns show the model's own call, which uses an IC50 < 50 \u00b5M cut-off"
+                        + (f"; {notes[k]}" if notes[k] else ""))
     df["Domain_note"] = notes
     return df
