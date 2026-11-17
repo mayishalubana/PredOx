@@ -69,10 +69,10 @@ with st.sidebar:
         f"Models to run (at least {MIN_MODELS})",
         options=options,
         default=[m for m in BEST_MODELS if m in options],
-        help="Default: the three main models (" + ", ".join(BEST_MODELS) + "). GAT and GCL "
+        help="Default: the three main models (" + ", ".join(BEST_MODELS) + "). GCN and GCL "
              "are optional extras; add them if you want their predictions as well.",
     )
-    st.caption("Main models: " + ", ".join(BEST_MODELS) + ". GAT and GCL are optional.")
+    st.caption("Main models: " + ", ".join(BEST_MODELS) + ". GCN and GCL are optional.")
     st.caption("Weights found: " + ", ".join(real) if real else "Weights found: none")
     st.caption(f"Class 1 (antioxidant) if probability ≥ {THRESHOLD}, as in the study.")
 
