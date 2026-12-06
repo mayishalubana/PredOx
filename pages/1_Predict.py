@@ -16,7 +16,7 @@ from core.models import MODEL_NAMES
 from core.predict import (BEST_MODELS, MIN_MODELS, THRESHOLD, available_checkpoints, checkpoint_path,
                           load_model, predict)
 
-st.set_page_config(page_title="Predict | Antioxidant GNN", page_icon="🧪", layout="wide")
+st.set_page_config(page_title="Predict | PredOx", page_icon="🧪", layout="wide")
 
 MAX_MOLECULES = 5000
 EXAMPLE_TEXT = """\
