@@ -9,12 +9,13 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parent
 
 st.set_page_config(
-    page_title="Antioxidant GNN Predictor",
+    page_title="PredOx",
     page_icon="🧪",
     layout="wide",
 )
 
-st.title("Antioxidant activity prediction with graph neural networks")
+st.title("PredOx")
+st.subheader("Antioxidant activity prediction with graph neural networks")
 st.markdown(
     "Enter SMILES, or upload a batch file, and get antioxidant predictions from an "
     "ensemble of graph neural networks. "
